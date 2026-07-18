@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serne Serven Hargeisa Hotel | Luxury & Comfort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Serena-SAR<span>OVER HOTEL</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#booking" class="cta-link">Book Now</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">☰</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Experience Luxury</h1>
+            <p>Welcome to the most modern hotel in the heart of Hargeisa.</p>
+
+            <a href="#services" class="btn-primary">Explore Now</a>
+        </div>
+    </header>
+
+    <section id="services" class="services-section">
+        <h2 class="section-title">Our Premium Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-img" > <img src="pexels-pixabay-262048.jpg" alt=""></div>
+                <div class="service-info">
+                    <i class="fas fa-bed"></i>
+                    <h3>Accommodation</h3>
+                    <p>Luxury VIP suites and 
+
+comfortable family rooms.</p>
+                    <a href="#rooms" class="service-link">View Rooms</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img" ><img src="pexels-vinod-c-1862669-5860693.jpg" alt=""></div>
+                <div class="service-info">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Dining</h3>
+                    <p>Exquisite local and international cuisines.</p>
+                    <button class="service-link" onclick="openMenu()">View Menu</button>
+                </div>
+
+            </div>
+            <div class="service-card">
+                <div class="service-img"><img src="pexels-pixabay-262048.jpg"></div>
+                <div class="service-info">
+                    <i class="fas fa-coffee"></i>
+                    <h3>Drinks</h3>
+                    <p>Fresh juices and traditional Arabic coffee.</p>
+                    <button class="service-link" onclick="openMenu()">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="booking-container">
+            <h2>Make a Reservation</h2>
+            <form id="hotel-booking-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your name" required>
+                </div>
+                <div class="date-group">
+                    <div class="input-group">
+                        <label>Check-in</label>
+                        <input type="date" id="checkin" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Check-out</label>
+                        <input type="date" id="checkout" required>
+                    </div>
+
+                </div>
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+            </form>
+            <div id="confirmation-msg" class="hidden">
+                <div class="success-card">✅ Thank you! Your room has been reserved.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <h2 class="section-title">Find Us Here</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124115.11874288069!
+
+2d44.00445774577708!3d9.560005748281358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1628bfca387877e7%3A0x63346e4d7a840e9d!2sHargeisa!5e0!3m2!1sen!2sso!4v1700000000000!5m2!1sen!2sso" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Royal Hotel Hargeisa. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ai-chat-widget">
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">Hage AI Assistant</div>
+            <div id="chat-box" class="chat-box">
+                <p class="bot-msg">Hello! How can I assist you today?</p>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-msg" placeholder="Ask me something...">
+                <button id="send-btn">➤</button>
+
+            </div>
+        </div>
+        <button id="chat-toggle">🤖</button>
+    </div>
+
+    <div id="menu-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMenu()">×</span>
+            <h2>Hotel Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3>Foods</h3>
+                    <ul>
+                        <li>Rice & Meat - $8</li>
+                        <li>Pasta Special - $6</li>
+                        <li>Grilled Fish - $12</li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+
+                    <h3>Drinks</h3>
+                    <ul>
+                        <li>Fresh Juice - $2</li>
+                        <li>Arabic Coffee - $1</li>
+                        <li>Tea - $0.5</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
